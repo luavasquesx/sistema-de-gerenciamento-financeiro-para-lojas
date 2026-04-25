@@ -1,0 +1,255 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+:root {
+  --gold: #00c853;
+  --dark: #111;
+  --danger: #e53935;
+  --info: #2196f3;
+  --success: #00e676;
+}
+
+body {
+  background: #0b0b0b;
+  color: #fff;
+}
+
+.hidden {
+  display: none;
+}
+
+#inicio {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.inicio-box {
+  background: #000;
+  padding: 50px;
+  width: 420px;
+  max-width: 90%;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(0, 200, 83, 0.25);
+}
+
+.inicio-box h1 {
+  color: var(--gold);
+  margin-bottom: 30px;
+}
+
+.inicio-box button,
+.btn-acao {
+  width: 100%;
+  padding: 14px;
+  background: var(--gold);
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+#sistema {
+  display: none;
+}
+
+header {
+  padding: 15px;
+  background: #000;
+  border-bottom: 2px solid var(--gold);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fechamento-topo {
+  padding: 10px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+}
+
+aside {
+  background: #000;
+  padding: 20px;
+  min-height: calc(100vh - 70px);
+}
+
+aside button {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 12px;
+  background: #111;
+  border: 1px solid var(--gold);
+  color: #fff;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+aside button:hover {
+  background: var(--gold);
+  color: #000;
+}
+
+main {
+  padding: 30px;
+}
+
+section {
+  background: var(--dark);
+  padding: 25px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+}
+
+section h2 {
+  margin-bottom: 15px;
+  color: var(--gold);
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  background: #000;
+  color: #fff;
+  border: 1px solid #333;
+  border-radius: 6px;
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  background: var(--gold);
+  color: #000;
+  padding: 10px;
+}
+
+.table td {
+  padding: 10px;
+  border-bottom: 1px solid #333;
+  text-align: center;
+}
+
+.acoes-flex {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-add,
+.btn-edit,
+.btn-del,
+.btn-qtd {
+  border: none;
+  padding: 7px 10px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.btn-add {
+  background: var(--success);
+}
+
+.btn-edit {
+  background: var(--info);
+  color: #fff;
+}
+
+.btn-del {
+  background: var(--danger);
+  color: #fff;
+}
+
+.qtd-control {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn-qtd {
+  background: #333;
+  color: white;
+  border: 1px solid var(--gold);
+}
+
+#totalVenda {
+  margin: 20px 0;
+}
+
+#modalNota {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 999;
+  padding: 20px;
+}
+
+.nota-content {
+  background: #fff;
+  color: #000;
+  margin: 5% auto;
+  padding: 20px;
+  width: 350px;
+  max-width: 95%;
+  font-family: monospace;
+  border-radius: 8px;
+}
+
+.linha-nota {
+  display: flex;
+  justify-content: space-between;
+  margin: 6px 0;
+}
+
+.lucro-destaque {
+  color: green;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.btn-imprimir {
+  margin-top: 10px;
+  width: 100%;
+  padding: 10px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  aside {
+    min-height: auto;
+  }
+
+  main {
+    padding: 15px;
+  }
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bom Gole - Sistema de Gestão</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div id="inicio">
+    <div class="inicio-box">
+      <h1>Bom Gole</h1>
+      <button onclick="entrar()">ENTRAR</button>
+    </div>
+  </div>
+
+  <div id="modalNota">
+    <div class="nota-content" id="conteudoNota"></div>
+  </div>
+
+  <div id="sistema">
+    <header>
+      <h1>Bom Gole - Gestão</h1>
+      <span id="data-atual"></span>
+    </header>
+
+    <div class="fechamento-topo">
+      <button class="btn-acao" onclick="imprimirFechamento()">🖨 Fechamento do Dia</button>
+    </div>
+
+    <div class="layout">
+
+      <aside>
+        <button onclick="mostrar('cadastro')">➕ Cadastrar Produto</button>
+        <button onclick="mostrar('estoque')">📦 Estoque</button>
+        <button onclick="mostrar('fechamento')">📄 Venda</button>
+      </aside>
+
+      <main>
+
+        <section id="cadastro" class="hidden">
+          <h2>Novo Produto</h2>
+          <input id="nome" placeholder="Nome">
+          <input id="compra" type="number" step="0.01" placeholder="Compra">
+          <input id="venda" type="number" step="0.01" placeholder="Venda">
+          <input id="quantidade" type="number" placeholder="Quantidade">
+          <button class="btn-acao" onclick="adicionarProduto()">SALVAR</button>
+        </section>
+
+        <section id="estoque">
+          <h2>Estoque</h2>
+
+          <div class="table-container">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Produto</th>
+                  <th>Estoque</th>
+                  <th>Preços</th>
+                  <th>Lucro</th>
+                  <th>Ação</th>
+                </tr>
+              </thead>
+              <tbody id="listaProdutos"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="fechamento" class="hidden">
+          <h2>Carrinho</h2>
+
+          <div class="table-container">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Produto</th>
+                  <th>Qtd</th>
+                  <th>Subtotal</th>
+                  <th>Ação</th>
+                </tr>
+              </thead>
+              <tbody id="listaCarrinho"></tbody>
+            </table>
+          </div>
+
+          <h3 id="totalVenda">Total: R$ 0,00</h3>
+          <button class="btn-acao" onclick="finalizarVenda()">FINALIZAR VENDA</button>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
